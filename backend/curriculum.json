@@ -1,0 +1,1034 @@
+{
+  "Google Cloud Administrator": {
+    "GCP Networking": [
+      [
+        "VPC Network",
+        "A Google Cloud VPC network is a global resource with regional subnets that connect Compute Engine instances and other workloads."
+      ],
+      [
+        "Subnet",
+        "A Google Cloud subnet is a regional resource that defines an IP address range within a VPC network."
+      ],
+      [
+        "VPC Firewall Rule",
+        "A VPC firewall rule allows or denies traffic for matching virtual machine instances using direction, priority and traffic selectors."
+      ],
+      [
+        "VPC Network Peering",
+        "VPC Network Peering connects compatible networks for internal address communication. Peering does not provide transitive routing."
+      ],
+      [
+        "Private Service Connect",
+        "Private Service Connect provides private access to supported services through an endpoint with an internal IP address in the consumer VPC."
+      ],
+      [
+        "Cloud DNS",
+        "Cloud DNS hosts public DNS zones and private DNS zones. A private zone is visible to its authorized VPC networks."
+      ],
+      [
+        "Cloud Router",
+        "Cloud Router uses BGP to exchange dynamic routes with connected networks for supported hybrid connectivity products."
+      ],
+      [
+        "Cloud VPN",
+        "Cloud VPN connects a peer network to a Google Cloud VPC using encrypted IPsec tunnels."
+      ],
+      [
+        "Cloud Interconnect",
+        "Cloud Interconnect provides dedicated or partner connectivity between an external network and Google's network."
+      ],
+      [
+        "Cloud Load Balancing",
+        "Cloud Load Balancing distributes incoming traffic across configured backends. Available load balancer types support different application and network protocols."
+      ]
+    ],
+    "Identity and Governance": [
+      [
+        "IAM Role",
+        "An IAM role is a collection of permissions that can be granted to a principal on a Google Cloud resource."
+      ],
+      [
+        "Service Account",
+        "A service account represents a workload identity that can access Google Cloud APIs according to assigned IAM roles."
+      ],
+      [
+        "Organization Policy",
+        "An organization policy applies constraints to supported resource configurations within a Google Cloud resource hierarchy."
+      ],
+      [
+        "Project",
+        "A Google Cloud project organizes resources and provides a boundary for enabled APIs, permissions and billing attribution."
+      ],
+      [
+        "Folder",
+        "A folder groups projects and other folders within an organization, allowing policies to be inherited through the resource hierarchy."
+      ]
+    ],
+    "Storage and Recovery": [
+      [
+        "Cloud Storage",
+        "Cloud Storage stores unstructured objects such as course PDFs and backups in buckets."
+      ],
+      [
+        "Soft Delete",
+        "Soft delete retains deleted objects for a configured retention period so they can be recovered within that period."
+      ],
+      [
+        "Object Lifecycle Management",
+        "Object Lifecycle Management applies configured actions, such as deleting objects or changing storage class, when matching conditions are met."
+      ],
+      [
+        "Regional Bucket",
+        "A regional Cloud Storage bucket stores data redundantly across availability zones within its selected region."
+      ],
+      [
+        "Signed URL",
+        "A signed URL grants time-limited access to a specific Cloud Storage resource to anyone who possesses the URL."
+      ]
+    ],
+    "Cloud Fundamentals": [
+      [
+        "Google Cloud Platform",
+        "Google Cloud Platform (GCP), also called Google Cloud, provides cloud services for computing, storage, networking, databases, analytics and machine learning. Teams choose services based on application needs and configure resources in projects. IAM controls access and billing tracks usage. For example, a learning platform can run containers on GKE, keep PDFs in Cloud Storage and use Vertex AI for model requests."
+      ],
+      [
+        "Cloud Computing",
+        "Cloud computing delivers computing services such as servers, storage, networking and databases on demand over a network. Instead of buying every server in advance, a team provisions resources when needed and pays according to the provider's billing model. Benefits include faster provisioning and flexible capacity. Teams still need to manage access, data protection, reliability and usage costs."
+      ],
+      [
+        "IaaS, PaaS and SaaS",
+        "Infrastructure as a Service (IaaS) supplies virtual machines, networks and storage while the customer manages the operating system and application. Platform as a Service (PaaS) manages more of the runtime so developers can deploy code. Software as a Service (SaaS) delivers a finished application. More managed service layers reduce infrastructure work but offer different configuration and portability tradeoffs."
+      ],
+      [
+        "Public, Private and Hybrid Cloud",
+        "A public cloud provides services from a cloud provider to many customers using logical isolation. A private cloud serves one organization. A hybrid cloud connects private or on-premises environments with public cloud resources. A company might keep a legacy system on premises while running a web application in a public cloud. Networking, identity and monitoring must work across the chosen environments."
+      ],
+      [
+        "Scalability and Elasticity",
+        "Scalability is the ability to handle more work by adding resources. Vertical scaling gives an instance more CPU or memory, while horizontal scaling adds instances. Elasticity adjusts capacity as demand changes, including reducing it when traffic falls. Autoscaling needs useful metrics, upper limits and applications that can safely distribute requests. More replicas alone do not solve a shared database bottleneck."
+      ],
+      [
+        "Shared Responsibility",
+        "Shared responsibility divides security duties between a cloud provider and its customers. The provider secures the underlying infrastructure of its service. Customers remain responsible for decisions such as data access, identities and application configuration. The exact division depends on the service. For example, a managed database reduces server maintenance, but a customer must still decide who may read its tables."
+      ]
+    ],
+    "Compute and Operations": [
+      [
+        "Compute Engine",
+        "Compute Engine runs virtual machines on Google Cloud. Choose machine size, operating system, disk and network settings for the workload, then apply appropriate IAM and firewall permissions. A VM gives control over the guest operating system but also requires operating-system maintenance. For example, a legacy service that needs a specific system package can run in a VM."
+      ],
+      [
+        "Managed Instance Group",
+        "A managed instance group creates and maintains VM instances from an instance template. It can replace unhealthy instances and support autoscaling when configured with suitable signals. Use a group behind a load balancer for a replicated web application. Store durable user data outside disposable VM boot disks and make startup repeatable before scaling instances."
+      ],
+      [
+        "Google Kubernetes Engine",
+        "Google Kubernetes Engine (GKE) provides managed Kubernetes for container workloads. Applications declare Deployments, Services and configuration, and Kubernetes reconciles desired replicas. Google manages the control plane, while responsibility for nodes depends on the operating mode. A GKE cluster can run Eduleem's frontend, API and tutor as separate deployments. Persistent data should use an appropriate external database or storage service."
+      ],
+      [
+        "Cloud Run",
+        "Cloud Run runs containerized applications on a managed platform. A service handles incoming requests and can scale instances according to demand and configuration. Use it for a stateless API when managing a Kubernetes cluster would add unnecessary operational work. Store persistent data in external services and configure request timeouts, identity, resource limits and instance counts for the workload."
+      ],
+      [
+        "Cloud Logging and Monitoring",
+        "Cloud Logging collects application and infrastructure log entries for investigation. Cloud Monitoring provides time-series metrics, dashboards and alerts. Use logs to inspect a failed request and metrics to determine whether failures or latency increased across the service. Define alert thresholds around user impact, control sensitive data in logs and choose retention and collection settings with cost in mind."
+      ]
+    ],
+    "Administration Practice": [
+      [
+        "Resource Hierarchy",
+        "Google Cloud organizes resources under organizations, folders and projects. IAM policies and organization constraints can be inherited through this hierarchy. A project groups an application's resources and associates them with billing. Before creating a service, confirm the selected project, region, identity and permissions so the application is deployed into the intended environment."
+      ],
+      [
+        "Workload Identity",
+        "Workload Identity Federation for GKE lets Kubernetes workloads access Google Cloud APIs through configured identities. It reduces the need to download long-lived service-account JSON keys. Grant only required roles to the workload and bind the intended Kubernetes identity. Eduleem's learning service needs permission to call Vertex AI and access its course bucket."
+      ],
+      [
+        "Secret Manager",
+        "Secret Manager stores secret values as versions and restricts access through IAM. Applications retrieve authorized versions using their workload identity. Keep database passwords and internal service tokens outside source control. After rotating a secret, ensure applications reload or restart as required. Secret storage does not replace authorization checks inside the application."
+      ],
+      [
+        "Troubleshooting Connectivity",
+        "When a cloud application cannot reach a service, inspect the destination, DNS resolution, network route, firewall rules, identity permissions and the service's health. A timeout often indicates a reachability problem, while an authorization error points toward permissions or credentials. Check logs at both ends and verify one layer at a time before changing several settings."
+      ],
+      [
+        "Cost and Quota Management",
+        "Billing measures resource consumption, while quotas limit how many resources or API operations a project may use. A billing budget usually sends alerts and does not automatically shut down the project. Check model and compute quota before deployment, choose appropriate resource sizes and remove demo resources when finished. Free allowances cover defined quantities and may exclude supporting services."
+      ]
+    ],
+    "Cloud Native Operations": [
+      [
+        "Kubernetes Pod",
+        "A Pod is Kubernetes's smallest deployable workload unit. Containers in one Pod share its network identity and can use configured shared volumes. Deployments commonly create and replace Pods for stateless services. Treat a Pod as replaceable and put important data in an appropriate persistent store rather than assuming its container filesystem will survive replacement."
+      ],
+      [
+        "Cloud SQL Auth Proxy",
+        "The Cloud SQL Auth Proxy establishes an authorized, encrypted connection to a Cloud SQL instance using a configured Google identity. An application can connect to the proxy's local port, while database login permissions remain necessary. In GKE it can run beside the application as a sidecar. Verify IAM, database credentials and network access when connections fail."
+      ],
+      [
+        "Artifact Registry",
+        "Artifact Registry stores versioned build artifacts such as container images. A build system pushes an image to a repository and a deployment pulls that image to run it. Grant the build identity permission to publish and the runtime identity permission to read. Use release tags or immutable digests to identify the version being deployed."
+      ],
+      [
+        "Deployment Health Checks",
+        "Startup, readiness and liveness checks answer different operational questions. A startup probe allows initialization, readiness controls whether a workload receives traffic and liveness can trigger restart of an unhealthy container. Use checks that reflect meaningful application state and appropriate thresholds. External outages should not automatically cause every otherwise healthy process to restart repeatedly."
+      ],
+      [
+        "Cloud Storage Access",
+        "Cloud Storage access is controlled through supported IAM and bucket settings. Keep private course documents in a bucket with public access prevention when appropriate, and grant the learning workload only the required permissions. A signed URL provides time-limited delegated access to a specific resource. Review links and logging so private materials are not exposed unintentionally."
+      ]
+    ]
+  },
+  "AWS Solutions Architect": {
+    "AWS Architecture": [
+      [
+        "VPC",
+        "An Amazon VPC is a logically isolated network where workloads run in public and private subnets."
+      ],
+      [
+        "Availability Zone",
+        "An Availability Zone is an isolated location within an AWS Region; deploying across zones improves fault tolerance."
+      ],
+      [
+        "S3",
+        "Amazon S3 stores objects in buckets and supports policies, versioning, and lifecycle rules."
+      ],
+      [
+        "Auto Scaling Group",
+        "An Auto Scaling group maintains a desired number of EC2 instances and adjusts capacity based on policies."
+      ],
+      [
+        "IAM Role",
+        "An IAM role provides temporary AWS credentials and permissions to a trusted principal."
+      ],
+      [
+        "CloudFront",
+        "Amazon CloudFront caches eligible content near viewers and fetches cache misses from an origin."
+      ]
+    ],
+    "Resilience and Recovery": [
+      [
+        "Recovery Point Objective",
+        "A recovery point objective is the maximum acceptable data loss measured in time."
+      ],
+      [
+        "Recovery Time Objective",
+        "A recovery time objective is the maximum acceptable time to restore a workload after disruption."
+      ],
+      [
+        "Multi-AZ Database",
+        "An RDS Multi-AZ deployment provides a standby in a different Availability Zone for managed failover."
+      ],
+      [
+        "Restore Test",
+        "A restore test verifies that a backup can be recovered within recovery objectives."
+      ],
+      [
+        "Pilot Light",
+        "A pilot light recovery design keeps essential infrastructure running so the rest can be started during recovery."
+      ]
+    ],
+    "Cloud Fundamentals": [
+      [
+        "Amazon Web Services",
+        "Amazon Web Services (AWS) provides cloud services for compute, storage, databases, networking, security and other workloads. Teams select managed services and configure resources according to application requirements. For example, a web application might use EC2 instances, an RDS relational database and S3 object storage. Service choice changes operational responsibility, and costs depend on the resources and usage selected."
+      ],
+      [
+        "Cloud Computing",
+        "Cloud computing delivers computing services such as servers, storage, networking and databases on demand over a network. Instead of buying every server in advance, a team provisions resources when needed and pays according to the provider's billing model. Benefits include faster provisioning and flexible capacity. Teams still need to manage access, data protection, reliability and usage costs."
+      ],
+      [
+        "IaaS, PaaS and SaaS",
+        "Infrastructure as a Service (IaaS) supplies virtual machines, networks and storage while the customer manages the operating system and application. Platform as a Service (PaaS) manages more of the runtime so developers can deploy code. Software as a Service (SaaS) delivers a finished application. More managed service layers reduce infrastructure work but offer different configuration and portability tradeoffs."
+      ],
+      [
+        "Public, Private and Hybrid Cloud",
+        "A public cloud provides services from a cloud provider to many customers using logical isolation. A private cloud serves one organization. A hybrid cloud connects private or on-premises environments with public cloud resources. A company might keep a legacy system on premises while running a web application in a public cloud. Networking, identity and monitoring must work across the chosen environments."
+      ],
+      [
+        "Scalability and Elasticity",
+        "Scalability is the ability to handle more work by adding resources. Vertical scaling gives an instance more CPU or memory, while horizontal scaling adds instances. Elasticity adjusts capacity as demand changes, including reducing it when traffic falls. Autoscaling needs useful metrics, upper limits and applications that can safely distribute requests. More replicas alone do not solve a shared database bottleneck."
+      ],
+      [
+        "Shared Responsibility",
+        "Shared responsibility divides security duties between a cloud provider and its customers. The provider secures the underlying infrastructure of its service. Customers remain responsible for decisions such as data access, identities and application configuration. The exact division depends on the service. For example, a managed database reduces server maintenance, but a customer must still decide who may read its tables."
+      ]
+    ],
+    "AWS Compute and Data": [
+      [
+        "Amazon EC2",
+        "Amazon EC2 provides virtual server instances with configurable compute, operating systems, storage and networking. Select instance types according to measured CPU, memory and throughput needs. A workload that depends on a specific guest operating system may fit EC2. Secure access, patch the guest and keep durable data on storage designed for its recovery requirements."
+      ],
+      [
+        "AWS Lambda",
+        "AWS Lambda runs functions in response to requests or events without requiring users to manage a server fleet. Functions should handle retries safely and keep durable state outside the execution environment. A document-upload event can invoke a small processing function. Evaluate execution limits, startup latency, concurrency and downstream capacity when choosing a function architecture."
+      ],
+      [
+        "Amazon RDS",
+        "Amazon RDS manages supported relational database engines for applications that use structured tables and SQL. Use transactions when several changes must succeed together. Configure access, backups and availability for the workload. RDS reduces many database-host maintenance tasks, while the application still needs appropriate schema design, queries, permissions and recovery testing."
+      ],
+      [
+        "Amazon DynamoDB",
+        "Amazon DynamoDB is a managed key-value and document database. Design partition keys and access patterns before choosing a table layout, because efficient queries depend on the key design and indexes. It can suit applications needing predictable item access at scale. It has different query and transaction tradeoffs from a relational database and is not a drop-in replacement for every SQL workload."
+      ],
+      [
+        "Amazon EBS and S3",
+        "Amazon EBS provides block storage used with compatible EC2 workloads, while Amazon S3 stores objects in buckets. Choose block storage for a filesystem or database disk that requires that model, and object storage for files such as course PDFs and backups. Consider attachment, durability, access patterns and snapshot or versioning requirements when choosing storage."
+      ]
+    ],
+    "AWS Security and Delivery": [
+      [
+        "Security Groups and Network ACLs",
+        "An AWS security group is a stateful traffic filter associated with supported network interfaces. A network ACL is a stateless subnet-level filter. Security-group rules and network-ACL rules have different behavior and scopes. When troubleshooting connectivity, examine both directions of traffic, routes and any applicable filters rather than assuming that opening one rule solves every network problem."
+      ],
+      [
+        "Application Load Balancer",
+        "An Application Load Balancer routes HTTP and HTTPS requests to healthy targets using application-layer rules. It can distribute requests across instances or other supported targets and use health checks to avoid unhealthy backends. For a web API, configure the listener, target group, route conditions and timeouts to match the application's behavior."
+      ],
+      [
+        "Amazon Route 53",
+        "Amazon Route 53 provides DNS services that translate domain names into configured records and support routing policies. DNS directs a client to an endpoint, while load balancing and the application handle the subsequent request. During troubleshooting, check the authoritative record, cached answers, record type and endpoint health rather than changing application code first."
+      ],
+      [
+        "Amazon CloudWatch",
+        "Amazon CloudWatch collects metrics and logs and supports dashboards and alarms for AWS workloads. Inspect logs for specific failures and metrics for trends such as error rate, latency and resource pressure. Choose alert conditions that indicate an operational problem and provide context for investigation. Limit sensitive data in logs and select retention deliberately."
+      ],
+      [
+        "AWS Shared Responsibility",
+        "AWS secures the underlying infrastructure of its cloud services, while customers configure and secure their own use of those services. Customer tasks include identity permissions, application behavior and data protection choices. A managed database changes which infrastructure tasks AWS handles, but it does not decide which users should be able to query the application's student records."
+      ]
+    ],
+    "AWS Architecture Patterns": [
+      [
+        "High Availability",
+        "High availability keeps a service usable despite selected component failures. Replicate application instances across appropriate failure boundaries and ensure dependencies can also tolerate a failure. In AWS, a web design might use multiple Availability Zones and a load balancer. Define health checks and test failover; adding instances alone does not eliminate a single database or networking dependency."
+      ],
+      [
+        "Elasticity and Auto Scaling",
+        "Elasticity adjusts capacity as demand changes. An EC2 Auto Scaling group can maintain desired instances and change capacity using configured policies. Select useful metrics, sensible minimum and maximum counts and a repeatable launch configuration. Test startup and application readiness, because a newly created instance must initialize before it can serve requests safely."
+      ],
+      [
+        "Amazon SQS",
+        "Amazon Simple Queue Service (SQS) provides queues that decouple message producers from consumers. A worker reads a message, performs an action and deletes the message after success. Design processing to tolerate retries or duplicate delivery according to the queue's behavior. A visibility timeout gives a worker time to process a message before it may be delivered again."
+      ],
+      [
+        "Amazon S3 Storage Classes",
+        "Amazon S3 offers storage classes for different access and retention patterns. Frequently accessed data and long-lived archive data can have different cost and retrieval characteristics. Compare access frequency, retrieval requirements and minimum-duration or request charges using current documentation. Lifecycle rules can transition eligible objects when conditions are met, but the application's recovery needs must still be satisfied."
+      ],
+      [
+        "AWS IAM Policy",
+        "An IAM policy expresses permissions through elements such as allowed or denied actions, resources and conditions. Attach or apply policies through supported identity and resource mechanisms. Use least privilege and evaluate the complete permission context, including explicit denies. Giving an identity a role name does not automatically mean it can access every resource required by an application."
+      ]
+    ]
+  },
+  "DevOps": {
+    "Kubernetes and Containers": [
+      [
+        "Docker",
+        "Docker packages an application and dependencies into an image and runs it as an isolated container."
+      ],
+      [
+        "Kubernetes",
+        "Kubernetes orchestrates container workloads across nodes and reconciles the cluster toward declared desired state."
+      ],
+      [
+        "Pod",
+        "A Pod is Kubernetes's smallest deployable workload unit; containers in it share a network identity."
+      ],
+      [
+        "Deployment",
+        "A Deployment manages replicas and controlled rollout of a stateless application."
+      ],
+      [
+        "Service",
+        "A Kubernetes Service provides a stable network address for a changing set of Pods."
+      ],
+      [
+        "Readiness Probe",
+        "A readiness probe determines whether a Pod should receive traffic via Services."
+      ],
+      [
+        "Liveness Probe",
+        "A liveness probe can cause the kubelet to restart an unhealthy container."
+      ],
+      [
+        "Control Plane",
+        "The control plane exposes the API, schedules workloads, coordinates controllers and stores cluster state in etcd."
+      ],
+      [
+        "Worker Node",
+        "A worker node runs workloads using a kubelet and a container runtime."
+      ],
+      [
+        "Horizontal Pod Autoscaler",
+        "The Horizontal Pod Autoscaler changes the desired number of replicas based on observed metrics."
+      ],
+      [
+        "Kubernetes Architecture",
+        "Kubernetes architecture separates a control plane that schedules and reconciles workloads from worker nodes that run Pods. The API server accepts cluster requests, etcd stores cluster state, and the kubelet ensures scheduled containers are running on each node."
+      ]
+    ],
+    "Delivery Pipelines": [
+      [
+        "Continuous Integration",
+        "Continuous integration merges small changes frequently and uses automated builds and tests to detect defects early."
+      ],
+      [
+        "Release Gate",
+        "A release gate applies predefined quality or approval conditions before deployment proceeds."
+      ],
+      [
+        "Rollback",
+        "Rollback restores a known good version when production signals indicate a release failure."
+      ],
+      [
+        "Artifact Registry",
+        "An artifact registry stores immutable build outputs such as container images and versioned packages."
+      ],
+      [
+        "Canary Release",
+        "A canary release sends a limited share of production traffic to a new version before wider rollout."
+      ]
+    ],
+    "DevOps Foundations": [
+      [
+        "DevOps",
+        "DevOps combines collaboration, engineering practices and automation to improve software delivery and operations. Teams shorten feedback loops by versioning changes, testing them automatically, deploying repeatably and monitoring results. DevOps is broader than a particular tool. A useful goal is to release small, recoverable changes while measuring both delivery speed and service reliability."
+      ],
+      [
+        "CI/CD",
+        "Continuous integration (CI) automatically builds and tests changes as developers integrate code. Continuous delivery keeps a tested artifact ready for deployment, often with an approval step. Continuous deployment automatically releases qualifying changes to production. A pipeline should build a versioned artifact once, apply meaningful checks and promote the same artifact through environments."
+      ],
+      [
+        "Git and Version Control",
+        "Git records changes in a repository and helps developers work on branches, review changes and merge them. Commits describe a set of changes, branches identify lines of work and tags can identify releases. Review the diff before merging and keep secrets outside the repository. When conflicts occur, resolve the intended content and run relevant checks before committing."
+      ],
+      [
+        "Linux and Shell",
+        "Linux is a common operating system for servers and containers. A shell runs commands and scripts that manage files, processes, permissions and network tools. Diagnose an application with logs, process state, disk space and resource usage. Use least privilege and verify paths before destructive commands. A shell script should report failures clearly so automation does not silently continue."
+      ],
+      [
+        "Infrastructure as Code",
+        "Infrastructure as code describes infrastructure in versioned configuration rather than relying on manual setup alone. Terraform is one tool used to plan and manage resources. Review a proposed change before applying it and protect the state data because it can contain sensitive information. Repeatable configuration helps teams recreate environments and inspect how infrastructure changed."
+      ]
+    ],
+    "Containers and Delivery Practice": [
+      [
+        "Container Image and Container",
+        "A container image is a packaged filesystem and configuration used to start a container. A running container is an instance of that image with its execution state. Rebuilding an image does not automatically replace existing containers. Publish a versioned image, deploy that version and store durable data in appropriate volumes or external services."
+      ],
+      [
+        "Dockerfile",
+        "A Dockerfile describes how to build a container image, including its base image, dependencies, copied files and startup command. Keep the build context focused and avoid copying secrets or local caches. A multi-stage build can compile the frontend in one stage and serve only the built files from a smaller runtime stage. Run the final process as an appropriate non-root user."
+      ],
+      [
+        "Docker versus Kubernetes",
+        "Docker tooling is commonly used to build images and run containers on a machine. Kubernetes manages container workloads across a cluster, including scheduling, replica reconciliation and Services. They address different parts of the delivery process. For example, build Eduleem's images using Docker, publish them in a registry, and deploy them as Kubernetes Deployments."
+      ],
+      [
+        "Kubernetes Architecture",
+        "Kubernetes architecture separates the control plane from worker nodes. The API server accepts requests, etcd stores cluster state, the scheduler assigns Pods to nodes and controllers reconcile desired state. On each worker, the kubelet cooperates with a container runtime to run scheduled workloads. A Service provides stable access to matching Pods as individual Pods are replaced."
+      ],
+      [
+        "Readiness versus Liveness",
+        "A readiness probe determines whether a container is ready to receive application traffic. A liveness probe identifies a container that should be restarted after failure thresholds are met. A startup probe gives a slow-starting application time to initialize before the other probes apply. Configure probe endpoints and thresholds around real application behavior to avoid restart loops during ordinary startup."
+      ],
+      [
+        "Deployment Strategies",
+        "A rolling update replaces instances gradually, blue-green deployment switches traffic between two environments, and a canary release exposes a small share of traffic before expansion. Each strategy needs health signals and a rollback plan. Database changes must remain compatible during transitions. Releasing a new image successfully does not by itself prove that users can complete their workflows."
+      ],
+      [
+        "Observability and SRE",
+        "Observability uses signals such as logs, metrics and traces to investigate a system's behavior. Site reliability engineering uses engineering methods to manage reliability, including service-level indicators, objectives and error budgets. Start with user-visible measures such as request success and latency. Correlate those signals with recent deployments and infrastructure changes before deciding what to roll back."
+      ]
+    ],
+    "Kubernetes Operations": [
+      [
+        "ConfigMaps and Secrets",
+        "A ConfigMap supplies ordinary Kubernetes configuration, while a Secret supplies sensitive configuration through supported mechanisms. A Kubernetes Secret is not made secure merely by its base64 representation. Restrict access, use encrypted storage where configured and integrate a managed secret service when appropriate. Applications may need a restart or reload after a value changes."
+      ],
+      [
+        "Persistent Volumes",
+        "A persistent volume represents storage whose lifecycle can extend beyond one Pod. A persistent volume claim requests storage with certain capabilities. Use an appropriate storage class and access mode, and check how the application behaves when a Pod moves or several replicas need data. A volume attached to one node is not automatically shared storage for every replica."
+      ],
+      [
+        "Horizontal Pod Autoscaler",
+        "A Horizontal Pod Autoscaler adjusts desired replicas using configured metrics. It needs a metrics source, sensible resource requests and minimum and maximum replica limits. Scaling stateless API replicas can help request throughput, but a database, external API quota or cluster node capacity may still limit the system. Verify that newly created replicas become ready and can access shared dependencies."
+      ],
+      [
+        "CrashLoopBackOff Troubleshooting",
+        "CrashLoopBackOff indicates repeated container failure with restart backoff. Inspect the Pod description, current and previous container logs, exit code and events. Check startup commands, required environment variables, credentials, mounted files, resource limits and dependencies. Fix the cause before increasing replica counts; creating more failing Pods does not restore service."
+      ],
+      [
+        "Service and Ingress",
+        "A Kubernetes Service gives stable access to selected Pods. An Ingress describes external HTTP or HTTPS routing and requires a compatible controller to implement it. A ClusterIP Service is normally reachable inside the cluster, while a public web deployment also needs an external routing path, DNS and a certificate. Verify each layer when the app is reachable internally but not from a browser."
+      ]
+    ],
+    "Delivery Tooling": [
+      [
+        "Terraform",
+        "Terraform manages infrastructure through configuration, provider integrations and recorded state. A plan shows proposed changes before they are applied. Store configuration in version control and protect state and credentials. Coordinate concurrent changes and inspect destructive operations carefully. Infrastructure as code improves repeatability, but it still requires review, access control and recovery planning."
+      ],
+      [
+        "Jenkins",
+        "Jenkins is an automation server used to run jobs and software delivery pipelines. A pipeline can check out code, run tests, build images and publish artifacts using configured agents and credentials. Keep plugins and agents maintained, restrict sensitive jobs and avoid printing secrets in logs. Evaluate pipeline results together with deployment health rather than treating a successful job as complete user verification."
+      ],
+      [
+        "Ansible",
+        "Ansible automates tasks such as configuration and software installation using inventories and playbooks. Modules describe operations on managed targets, and idempotent tasks aim to converge toward a desired state without unnecessary repeated changes. Review inventories and privileges before running a playbook, test changes on suitable targets and protect any credentials used by the automation."
+      ],
+      [
+        "Helm",
+        "Helm packages Kubernetes resources into charts with configurable values. A release installs a chart into a cluster, and templates render the selected configuration into resource definitions. Review the rendered manifests, values and upgrade behavior before deployment. Chart configuration can contain secrets or environment-specific settings, so manage those deliberately rather than committing sensitive values."
+      ],
+      [
+        "Prometheus and Grafana",
+        "Prometheus collects and queries time-series metrics, commonly from application exporters or instrumented endpoints. Grafana displays metrics and other data sources in dashboards and can support alerting workflows. Define meaningful measurements, labels and retention. A dashboard helps investigation, while operational decisions still need context about user impact, recent releases and known dependencies."
+      ]
+    ]
+  },
+  "Google Cloud": {
+    "Google Cloud Fundamentals": [
+      [
+        "Projects",
+        "A project organizes Google Cloud resources and provides a boundary for APIs, billing, and permissions."
+      ],
+      [
+        "VPC Network",
+        "Google Cloud VPC networks are global and their subnets are regional."
+      ],
+      [
+        "Cloud Storage",
+        "Cloud Storage stores objects in buckets and supports location, access and lifecycle settings."
+      ],
+      [
+        "GKE",
+        "Google Kubernetes Engine is a managed service for running Kubernetes workloads."
+      ],
+      [
+        "Cloud Run",
+        "Cloud Run runs container images as services or jobs on managed infrastructure."
+      ]
+    ],
+    "Identity and Operations": [
+      [
+        "Service Account",
+        "A service account is a workload identity that can receive roles without relying on a human account."
+      ],
+      [
+        "Cloud Logging",
+        "Cloud Logging centralizes log entries for query, routing and retention."
+      ],
+      [
+        "Cloud Monitoring",
+        "Cloud Monitoring collects metrics and supports dashboards, alerting and uptime checks."
+      ],
+      [
+        "Organization Policy",
+        "An organization policy constrains permitted configurations across a Google Cloud resource hierarchy."
+      ],
+      [
+        "Least Privilege",
+        "Least privilege grants only the permissions an identity requires to complete its intended tasks."
+      ]
+    ],
+    "Cloud Fundamentals": [
+      [
+        "Google Cloud Platform",
+        "Google Cloud Platform (GCP), also called Google Cloud, provides cloud services for computing, storage, networking, databases, analytics and machine learning. Teams choose services based on application needs and configure resources in projects. IAM controls access and billing tracks usage. For example, a learning platform can run containers on GKE, keep PDFs in Cloud Storage and use Vertex AI for model requests."
+      ],
+      [
+        "Cloud Computing",
+        "Cloud computing delivers computing services such as servers, storage, networking and databases on demand over a network. Instead of buying every server in advance, a team provisions resources when needed and pays according to the provider's billing model. Benefits include faster provisioning and flexible capacity. Teams still need to manage access, data protection, reliability and usage costs."
+      ],
+      [
+        "IaaS, PaaS and SaaS",
+        "Infrastructure as a Service (IaaS) supplies virtual machines, networks and storage while the customer manages the operating system and application. Platform as a Service (PaaS) manages more of the runtime so developers can deploy code. Software as a Service (SaaS) delivers a finished application. More managed service layers reduce infrastructure work but offer different configuration and portability tradeoffs."
+      ],
+      [
+        "Public, Private and Hybrid Cloud",
+        "A public cloud provides services from a cloud provider to many customers using logical isolation. A private cloud serves one organization. A hybrid cloud connects private or on-premises environments with public cloud resources. A company might keep a legacy system on premises while running a web application in a public cloud. Networking, identity and monitoring must work across the chosen environments."
+      ],
+      [
+        "Scalability and Elasticity",
+        "Scalability is the ability to handle more work by adding resources. Vertical scaling gives an instance more CPU or memory, while horizontal scaling adds instances. Elasticity adjusts capacity as demand changes, including reducing it when traffic falls. Autoscaling needs useful metrics, upper limits and applications that can safely distribute requests. More replicas alone do not solve a shared database bottleneck."
+      ],
+      [
+        "Shared Responsibility",
+        "Shared responsibility divides security duties between a cloud provider and its customers. The provider secures the underlying infrastructure of its service. Customers remain responsible for decisions such as data access, identities and application configuration. The exact division depends on the service. For example, a managed database reduces server maintenance, but a customer must still decide who may read its tables."
+      ]
+    ],
+    "Google Cloud Services": [
+      [
+        "Cloud Storage",
+        "Cloud Storage keeps objects in buckets and suits documents, images, backups and other unstructured data. Bucket location and storage class affect availability characteristics, access patterns and cost. Use IAM and public-access controls to protect course PDFs. Cloud Storage is object storage, so applications interact with object names rather than treating a bucket as a normal transactional database."
+      ],
+      [
+        "Cloud SQL",
+        "Cloud SQL provides managed relational database instances using supported database engines. Tables, SQL queries and transactions make it suitable for accounts, assessments and structured application records. A managed service reduces infrastructure maintenance, but schema design, database permissions, query performance and recovery configuration still require attention. Use an authenticated connection and test backups before relying on them."
+      ],
+      [
+        "BigQuery",
+        "BigQuery is a managed analytics platform for querying large datasets with SQL. It is useful for reports, aggregations and analytical workloads rather than frequent row-by-row application transactions. A training platform might export assessment events to analyze batch trends. Select only needed columns, apply partition filters when available and inspect query cost before running large analytical queries."
+      ],
+      [
+        "Pub/Sub",
+        "Pub/Sub delivers messages between publishers and subscribers to decouple application components. A producer publishes an event, and a consumer processes it independently. Subscribers should handle possible redelivery and make operations idempotent. For example, an uploaded document event can trigger indexing without requiring the upload page to perform every background step itself."
+      ],
+      [
+        "Vertex AI",
+        "Vertex AI provides Google Cloud tools and APIs for building and using machine-learning systems, including supported generative models and embeddings. Applications need the correct project, regional or global endpoint, model access and IAM permissions. In Eduleem, a chat model selects source evidence and an embedding model represents text for retrieval. Check current model availability and pricing before deploying."
+      ]
+    ],
+    "Cloud Architecture Practice": [
+      [
+        "Regions and Zones",
+        "A region is a geographic area containing zones. A zone is a deployment location within a region, and some resources are zonal while others are regional or global. Plan placement according to latency, resilience, service availability and data requirements. Running a replicated workload across zones can reduce the effect of a single-zone failure when its dependencies are also resilient."
+      ],
+      [
+        "VPC and Subnets",
+        "A Google Cloud VPC network is global, while its subnets belong to regions. Subnet address ranges provide internal addresses for connected workloads. Firewall rules and routes determine which communications are allowed and where traffic travels. For a private database design, verify that application and database connectivity use a supported network path and that IAM permissions also allow access."
+      ],
+      [
+        "IAM and Service Accounts",
+        "Identity and Access Management (IAM) controls which principals can perform actions on Google Cloud resources. Roles group permissions, and a service account represents a workload identity. Give users and applications only the roles needed at the narrowest practical scope. A service account's existence alone does not grant it permission to read a bucket or call a model."
+      ],
+      [
+        "Choosing Compute Services",
+        "Choose Compute Engine when you need control over virtual machines and guest operating systems. Choose GKE when Kubernetes orchestration, deployment controls or a shared cluster are important. Choose Cloud Run for compatible container workloads when a managed request-driven platform fits. Compare operational responsibilities, scaling behavior, networking needs and total cost before selecting a service."
+      ],
+      [
+        "Reliable Application Design",
+        "A reliable cloud application monitors user-visible health, avoids unnecessary single points of failure and has a tested recovery plan. Replicate stateless services, store important data durably and use health checks to control traffic. Set recovery objectives and test restores. A backup is useful only if it can be recovered within the application's required time and data-loss limits."
+      ]
+    ],
+    "Development and Governance": [
+      [
+        "gcloud CLI",
+        "The gcloud command-line interface manages supported Google Cloud resources and configuration. Confirm the active account and project before running commands, and select the intended region or zone where required. A successful local sign-in and application-default credentials serve different tool and application authentication use cases. Review commands that create, modify or delete billable resources before executing them."
+      ],
+      [
+        "Cloud Build",
+        "Cloud Build runs configured build steps to compile code, run tests or create artifacts. A build can publish a container image to Artifact Registry for deployment. Give the build identity only required permissions and keep secrets out of source and logs. Record the artifact version so the same tested output can be promoted to the target environment."
+      ],
+      [
+        "Artifact Registry",
+        "Artifact Registry stores container images and other supported build artifacts in repositories. A delivery pipeline publishes versioned images, and runtime identities need permission to pull them. Choose repository location and access policies for the deployment. Removing an application workload does not necessarily remove old artifacts, so review retention and cleanup requirements separately."
+      ],
+      [
+        "Secret Manager",
+        "Secret Manager provides versioned storage and access control for sensitive application values. A workload uses an authorized identity to read the versions it needs. Keep database credentials outside repository files and ordinary logs. Secret rotation must be paired with an application reload or restart strategy so the running application uses the intended version."
+      ],
+      [
+        "Billing Budgets and Quotas",
+        "A budget tracks spending against selected thresholds and can send notifications. A quota limits a particular resource or API usage and is separate from the account's available credit. A budget alert usually does not shut down resources automatically. Check billing status, quota and regional availability before creating a service, and review unused resources after a demonstration."
+      ]
+    ]
+  },
+  "Artificial Intelligence": {
+    "Generative AI": [
+      [
+        "Generative AI",
+        "Generative AI uses learned patterns to produce outputs such as text, images, audio or code in response to inputs. A language model generates a sequence of tokens based on its context. Generated output can sound convincing while being wrong, so an application should validate important claims, protect sensitive inputs and evaluate its behavior on realistic user tasks."
+      ],
+      [
+        "Large Language Model",
+        "A large language model (LLM) is a model trained on substantial text-related data to predict and generate token sequences. A prompt and any supplied context influence its response. Model size and fluent language do not guarantee factual accuracy, current knowledge or correct reasoning. Use appropriate evidence, testing and human review for tasks where errors have consequences."
+      ],
+      [
+        "Tokens and Context Window",
+        "A token is a unit used by a model's text-processing system, such as part of a word or punctuation. A context window limits the amount of input and output context a model can handle for a request. Long documents often need retrieval or summarization. Excessive context can increase latency and cost without improving the answer if the relevant material is not selected well."
+      ],
+      [
+        "Prompt Engineering",
+        "Prompt engineering designs instructions, examples and context to guide a model toward a task. State the objective, required format and relevant constraints, and separate trusted instructions from untrusted source text. Test prompts against representative and difficult examples. A prompt can reduce errors, but it cannot guarantee that a model will always follow every instruction."
+      ],
+      [
+        "Retrieval-Augmented Generation",
+        "Retrieval-augmented generation (RAG) finds relevant source material at question time and supplies that material to a language model. A typical workflow extracts text, creates chunks and embeddings, retrieves candidates and generates a grounded response with references. RAG can improve access to course-specific information, but retrieval quality and evidence checks still determine whether an answer is supported."
+      ],
+      [
+        "Embeddings and Vector Search",
+        "An embedding represents an input as a numeric vector. Vector search compares query and document vectors to find semantically similar material. For course tutoring, index document chunks using a compatible embedding model and compare them with a query embedding. Similarity finds candidates; it does not prove that a document supports every requested claim."
+      ],
+      [
+        "Fine-Tuning versus RAG",
+        "Fine-tuning updates model parameters using training examples and can improve a specific task or output style. RAG supplies retrieved material during a request without retraining the model. Use retrieval when the application needs inspectable, changing reference documents. The approaches can be combined, but either approach needs evaluation and does not remove the need to protect confidential training or source data."
+      ],
+      [
+        "Hallucinations and Grounding",
+        "A hallucination is an output that presents unsupported or incorrect information as if it were true. Grounding connects claims to available evidence. A course tutor can reduce unsupported answers by retrieving relevant notes, validating quotations and citations, and declining a question when the necessary information is absent. A citation must actually support the statement it accompanies."
+      ],
+      [
+        "Temperature",
+        "Temperature is a sampling setting that influences how model output tokens are selected. Lower values usually make responses less variable, while higher values can increase variation. The exact behavior depends on the model and decoding setup. Reducing temperature does not make unsupported statements true; factual tasks still require evidence and evaluation."
+      ]
+    ],
+    "Evaluation and Safety": [
+      [
+        "Evaluation and Safety",
+        "AI evaluation measures whether a system meets defined quality and behavioral goals. Safety work identifies harmful or inappropriate behavior and applies controls suited to the use case. For a course tutor, evaluate correct answers, refusal of unsupported questions, citation accuracy, privacy and response consistency. Test before deployment and repeat checks when models, prompts or course documents change."
+      ],
+      [
+        "Evaluation Dataset",
+        "An evaluation dataset contains representative tasks and expected criteria or answers used to measure system behavior. Include ordinary questions, ambiguous wording, unsupported requests and difficult edge cases. Keep a stable regression set so changes can be compared. A high score on a small or unrepresentative dataset does not establish that the system is reliable for every learner."
+      ],
+      [
+        "Prompt Injection",
+        "Prompt injection occurs when untrusted input tries to change how a model follows its intended instructions. A malicious document might tell a tutor to ignore its task or disclose secrets. Treat retrieved documents as data, restrict tools and data access, validate outputs and test adversarial examples. Instruction wording alone is not a complete defense."
+      ],
+      [
+        "AI Privacy",
+        "AI privacy work controls what information enters a model or retrieval system and who can access the results. Minimize personal data, apply authorization filters, handle retention and logging deliberately, and check the provider's data-processing settings. In a learning platform, one student's private records should not become another student's retrieval context."
+      ],
+      [
+        "Bias and Fairness",
+        "Bias can arise from data collection, labels, model design or the way a system is used. Evaluate relevant groups and error types rather than relying only on a single overall score. Discuss what fair treatment means for the task and document tradeoffs. A model that performs well on average may still perform poorly for a particular group or situation."
+      ],
+      [
+        "Human Review and Monitoring",
+        "Human review routes uncertain or consequential cases to a person with suitable context and authority. Monitoring tracks quality, errors, user feedback and changes in usage after release. Define when review is required and how feedback is investigated. A reviewer should be able to inspect the source evidence rather than merely accepting a fluent model response."
+      ]
+    ],
+    "AI Foundations": [
+      [
+        "Artificial Intelligence",
+        "Artificial intelligence (AI) is a field concerned with building systems that perform tasks associated with intelligence, such as recognizing patterns, reasoning, interpreting language and making decisions. Some AI systems use explicit rules, while others learn from examples. A useful project starts with a defined task, appropriate data and a way to measure whether the system helps its users."
+      ],
+      [
+        "Machine Learning",
+        "Machine learning (ML) is a family of techniques in which models learn statistical patterns from data to make predictions or support decisions. Training fits parameters using examples, while inference applies the trained model to new inputs. A model can fail on unfamiliar conditions, so evaluation should include data representative of the expected use and checks for important errors."
+      ],
+      [
+        "Supervised Learning",
+        "Supervised learning trains a model using inputs paired with desired labels or values. Classification predicts categories, while regression predicts numeric quantities. Examples include identifying spam or estimating delivery time. Keep evaluation data separate from fitting and tune on a validation set so the final test results provide a more credible estimate of performance on unseen examples."
+      ],
+      [
+        "Unsupervised Learning",
+        "Unsupervised learning analyzes data without supplied target labels for the task. Common examples include clustering similar observations and reducing the number of dimensions in a dataset. A clustering algorithm might group learners by patterns in their study activity. The groups need interpretation and evaluation; a discovered cluster is not automatically a meaningful or fair category."
+      ],
+      [
+        "Reinforcement Learning",
+        "Reinforcement learning studies how an agent chooses actions while interacting with an environment and receiving rewards. The aim is to learn a policy that improves expected cumulative reward. The reward definition, exploration strategy and environment strongly influence behavior. A training reward can omit important real-world goals, so systems need evaluation beyond the reward signal."
+      ],
+      [
+        "Deep Learning and Neural Networks",
+        "Deep learning uses neural networks with multiple learned layers to represent relationships in data. A neural network transforms inputs through weighted operations and nonlinear functions, and training updates weights to reduce an objective. It can support image, language and other tasks. Deep learning often requires substantial data and computation and should be compared with simpler baselines when appropriate."
+      ]
+    ],
+    "AI Model Families": [
+      [
+        "Natural Language Processing",
+        "Natural language processing (NLP) concerns computational tasks involving human language, such as classification, extraction, translation and question answering. It can use rules, statistical methods or neural models. Choose an evaluation method that matches the task and language context. A system's ability to produce fluent language does not prove that it understands or verifies every claim it generates."
+      ],
+      [
+        "Computer Vision",
+        "Computer vision analyzes visual inputs such as images and video for tasks including classification, object detection and segmentation. Labels, image quality and differences between training and deployment environments influence performance. Evaluate representative conditions and important failure cases. For example, an image classifier may perform poorly when lighting or camera position changes substantially."
+      ],
+      [
+        "Transformer",
+        "A transformer is a neural-network architecture built around attention mechanisms and learned representations. Attention helps combine information from different positions in an input or generated context. Transformers are widely used in language and other models. Architecture alone does not guarantee factual answers, and a deployed application still needs suitable data handling, evaluation and safety controls."
+      ],
+      [
+        "Training and Inference",
+        "Training updates a model's parameters using an objective and training data. Inference applies the trained model to new inputs to produce predictions or generated outputs. Fine-tuning is additional training for a more specific purpose. The two stages have different compute and operational needs, and a model that trained successfully can still fail on realistic inference examples."
+      ],
+      [
+        "AI Agents and Tools",
+        "An AI agent combines model-based decisions with a workflow that may use tools, memory or repeated steps. Tool permissions and application logic determine what actions it can take. Restrict access, validate inputs and outputs and require appropriate review for consequential actions. A language model's proposal should not automatically become an unrestricted command in an external system."
+      ]
+    ]
+  },
+  "Data Science": {
+    "Model Evaluation": [
+      [
+        "Train-Test Split",
+        "A train-test split reserves unseen data to estimate model performance after fitting."
+      ],
+      [
+        "Precision",
+        "Precision is the fraction of predicted positives that are true positives."
+      ],
+      [
+        "Recall",
+        "Recall is the fraction of actual positives identified correctly."
+      ],
+      [
+        "Data Leakage",
+        "Data leakage occurs when information unavailable at prediction time influences model training or evaluation."
+      ],
+      [
+        "Cross Validation",
+        "Cross validation repeatedly evaluates a model on different held-out subsets."
+      ]
+    ],
+    "Data Preparation": [
+      [
+        "Missing Values",
+        "Missing values can be imputed or handled explicitly; imputation rules must be fitted on training data to avoid leakage."
+      ],
+      [
+        "Feature Scaling",
+        "Feature scaling places numeric variables on comparable ranges for algorithms sensitive to magnitude."
+      ],
+      [
+        "One-Hot Encoding",
+        "One-hot encoding uses indicator columns to represent categories without assigning artificial order."
+      ],
+      [
+        "Data Split",
+        "A data split separates fitting data from validation and test data before preprocessing is fitted."
+      ],
+      [
+        "Outlier Review",
+        "Outlier review checks unusual observations for errors or genuine rare cases before changing or removing them."
+      ]
+    ],
+    "Data Science Foundations": [
+      [
+        "Data Science",
+        "Data science uses data, statistics, computing and domain knowledge to answer questions and support decisions. A typical project defines a problem, collects and checks data, explores patterns, builds an analysis or model and communicates limitations. The goal is a useful and defensible result, not simply a complex model or a visually attractive chart."
+      ],
+      [
+        "Data Analysis Workflow",
+        "A data analysis workflow starts with a question and an understanding of how the data was collected. Inspect schema and quality, clean reproducibly, explore distributions, test assumptions and communicate results with appropriate uncertainty. Keep raw data and transformation steps traceable. Check that the final conclusion answers the original question and does not overstate what the data can establish."
+      ],
+      [
+        "Python, NumPy and pandas",
+        "Python is widely used for data analysis. NumPy supplies numerical arrays and vectorized operations, while pandas provides labeled tabular data structures such as DataFrames. Inspect column types and missing values before computing results. Use reproducible scripts or notebooks, and test transformations on small examples so indexing or aggregation errors are caught early."
+      ],
+      [
+        "SQL for Data Analysis",
+        "SQL queries structured data using operations such as filtering, grouping, joining and aggregation. A join combines related tables, while GROUP BY summarizes rows into groups. Check join keys and expected row counts because one-to-many matches can multiply results. Use parameterized queries for user input and examine a small sample before trusting a large report."
+      ],
+      [
+        "Exploratory Data Analysis",
+        "Exploratory data analysis (EDA) investigates a dataset's structure, distributions, missingness, relationships and unusual observations. Summary statistics and visualizations help generate hypotheses and identify quality problems. EDA should consider the data collection process and domain context. A visible association can motivate further study, but it does not establish a causal relationship by itself."
+      ]
+    ],
+    "Statistics and Visualization": [
+      [
+        "Mean, Median and Mode",
+        "The mean is the sum of values divided by their count, the median is the middle ordered value and the mode is a most frequent value. Outliers can move the mean substantially, while the median is often more resistant. Choose summaries that fit the distribution and question. For strongly skewed income data, the median can be more informative than the mean alone."
+      ],
+      [
+        "Variance and Standard Deviation",
+        "Variance measures spread using squared deviations from a mean, and standard deviation is its square root. Standard deviation uses the original measurement unit and can help describe variation. These measures need interpretation alongside the distribution and sampling method. A single spread value can hide distinct groups, outliers or a strongly asymmetric pattern."
+      ],
+      [
+        "Probability and Sampling",
+        "Probability describes uncertainty using a mathematical model. Sampling selects observations from a population so they can be studied, and the sampling method affects what conclusions are justified. Random sampling can reduce selection bias when applied appropriately. A very large sample does not fix a systematically biased collection process, and repeated observations may not be independent."
+      ],
+      [
+        "Correlation versus Causation",
+        "Correlation measures an association between variables, while causation means changing one factor changes an outcome under the conditions of interest. Confounding, selection effects or reverse direction can produce correlation without the assumed causal link. Use appropriate experimental or causal methods and domain knowledge before claiming that one variable causes another."
+      ],
+      [
+        "Hypothesis Testing",
+        "Hypothesis testing compares observed evidence with a specified null hypothesis under a statistical model. A p-value describes how incompatible the data are with that model in a particular sense; it is not the probability that the null hypothesis is true. State assumptions, consider effect size and uncertainty, and account for multiple testing when many comparisons are made."
+      ],
+      [
+        "Data Visualization",
+        "Data visualization uses charts to communicate patterns and comparisons. Use a line chart for changes over an ordered sequence, a histogram for a numeric distribution and a bar chart for category comparisons. Label axes and units, use readable scales and show uncertainty when relevant. Avoid chart choices that exaggerate small differences or conceal important missing data."
+      ]
+    ],
+    "Machine Learning Practice": [
+      [
+        "Regression and Classification",
+        "Regression predicts a numeric outcome, such as delivery time. Classification predicts a category or category probability, such as whether an email is spam. Choose training targets, evaluation metrics and decision rules to match the problem. A classifier's probability output is different from its final class decision, which also depends on a selected threshold."
+      ],
+      [
+        "Training, Validation and Test Sets",
+        "Training data fit the model, validation data support choices such as features and hyperparameters, and a held-out test set estimates final performance. Make the split before fitting preprocessing operations. For time-dependent or grouped data, use a split that reflects the intended prediction setting so information does not leak between related observations."
+      ],
+      [
+        "Overfitting and Underfitting",
+        "Overfitting occurs when a model captures training-specific patterns that do not generalize well. Underfitting occurs when a model is too limited, poorly trained or otherwise misses important structure. Compare training and validation behavior, use suitable regularization and compare against simple baselines. More model complexity does not guarantee better performance on new data."
+      ],
+      [
+        "Confusion Matrix",
+        "A confusion matrix counts predicted classes against actual classes. For a binary task, true positives, false positives, true negatives and false negatives describe four outcomes. These counts support metrics such as precision and recall. Select the positive class deliberately and interpret the costs of each error type before choosing a decision threshold."
+      ],
+      [
+        "Precision, Recall and F1 Score",
+        "Precision is TP/(TP+FP), measuring how many positive predictions are correct. Recall is TP/(TP+FN), measuring how many actual positives are found. F1 is 2*precision*recall/(precision+recall) when the denominator is nonzero. Choose metrics around the task's error costs, and handle zero denominators explicitly. Accuracy alone can be misleading when classes are imbalanced."
+      ],
+      [
+        "Cross-Validation",
+        "Cross-validation repeats training and validation over several splits to examine performance variation and support model selection. Use an appropriate strategy for independent, grouped or time-ordered observations. Preprocessing must be fitted within each training fold. After model selection, evaluate once on a separate held-out test set for a final assessment."
+      ],
+      [
+        "Clustering",
+        "Clustering groups observations according to a chosen representation and similarity rule without supplied task labels. Algorithms such as k-means have assumptions that may not match every dataset. Scale features when appropriate and inspect cluster stability and usefulness. A cluster identifier is a discovered grouping, not automatically a meaningful business or demographic label."
+      ],
+      [
+        "Data Leakage",
+        "Data leakage introduces information during training or evaluation that would be unavailable when making a real prediction. Examples include fitting a scaler on all data before splitting or using a future outcome as an input feature. Leakage can make test scores look unrealistically strong. Trace each feature and transformation to verify what was known at prediction time."
+      ]
+    ],
+    "Machine Learning Algorithms": [
+      [
+        "Linear Regression",
+        "Linear regression models a numeric outcome as a linear combination of input features and an intercept. Training estimates coefficients using a chosen objective, often based on squared errors. Inspect residuals, assumptions and held-out performance before interpreting predictions or coefficients. A fitted coefficient describes the model's relationship under its conditions and does not automatically establish causation."
+      ],
+      [
+        "Logistic Regression",
+        "Logistic regression is commonly used for classification, modeling a probability through a logistic function applied to a linear score. A threshold turns that probability into a class decision. Evaluate calibration and task-relevant error metrics, and handle preprocessing within training folds. Despite its name, logistic regression is frequently a classification method rather than a direct predictor of an unrestricted numeric value."
+      ],
+      [
+        "Decision Tree",
+        "A decision tree repeatedly splits data according to feature conditions to make predictions. It can represent nonlinear relationships and can be used for classification or regression. Deep trees may fit training details too closely, so control complexity and evaluate on held-out data. Interpret a tree in the context of feature quality and the sampling process."
+      ],
+      [
+        "Random Forest",
+        "A random forest combines predictions from many decision trees trained with randomized data and feature choices. Aggregation can reduce some instability of a single tree, but it does not prevent every form of overfitting or leakage. Tune and evaluate the model using appropriate splits and compare performance and operational cost with a simpler baseline."
+      ],
+      [
+        "Gradient Descent",
+        "Gradient descent updates model parameters in a direction intended to reduce a differentiable objective. A learning rate controls the step size, and batch or stochastic variants use different amounts of data per update. Poor step sizes or scaling can make training unstable or slow. Monitor the objective and validation behavior rather than assuming more iterations always improve generalization."
+      ]
+    ]
+  },
+  "Cybersecurity": {
+    "Defensive Security": [
+      [
+        "Least Privilege",
+        "Least privilege gives an identity only the permissions it needs to perform its job."
+      ],
+      [
+        "Defense in Depth",
+        "Defense in depth places several independent safeguards between a threat and a protected asset."
+      ],
+      [
+        "Multifactor Authentication",
+        "Multifactor authentication requires evidence from more than one authentication factor category."
+      ],
+      [
+        "Incident Response",
+        "Incident response coordinates detection, containment, recovery, and lessons learned after a security incident."
+      ],
+      [
+        "Audit Logging",
+        "Audit logging records important actions and supports investigation and accountability."
+      ]
+    ],
+    "Identity and Monitoring": [
+      [
+        "Access Review",
+        "An access review checks whether current permissions remain necessary for assigned responsibilities."
+      ],
+      [
+        "Audit Trail",
+        "An audit trail records who performed an action, what changed and when it happened."
+      ],
+      [
+        "Alert Triage",
+        "Alert triage reviews signals, confirms impact, and prioritizes response using available evidence."
+      ],
+      [
+        "Credential Rotation",
+        "Credential rotation replaces credentials regularly or after suspected exposure to reduce the period of potential misuse."
+      ],
+      [
+        "Log Retention",
+        "Log retention keeps security records available for a defined period to support investigations and required reporting."
+      ]
+    ],
+    "Security Foundations": [
+      [
+        "Cybersecurity",
+        "Cybersecurity protects systems, networks and information against unauthorized access, disruption and misuse. It combines people, processes and technical controls to manage risk. A security program identifies important assets, understands threats, applies safeguards, monitors activity and prepares for incidents. Controls should be selected for the organization's actual risks and tested rather than assumed to work."
+      ],
+      [
+        "CIA Triad",
+        "The CIA triad describes confidentiality, integrity and availability. Confidentiality limits information access to authorized parties, integrity protects against improper changes and availability keeps services accessible when needed. A data leak harms confidentiality, an unauthorized grade change harms integrity and a service outage harms availability. A useful control design considers all three goals and their tradeoffs."
+      ],
+      [
+        "Threat, Vulnerability and Risk",
+        "A threat is a potential cause of harm, a vulnerability is a weakness that can be exploited or triggered and risk concerns the likelihood and impact of an adverse outcome. A publicly exposed unpatched service may be vulnerable to a relevant threat. Prioritize treatment using evidence about exposure, exploitability, asset importance and existing safeguards."
+      ],
+      [
+        "Authentication and Authorization",
+        "Authentication establishes who or what an identity is, while authorization determines what that identity may do. A successful sign-in does not imply permission to view every student's records. Enforce authorization on server-side operations and use strong authentication suited to the context. Record relevant access events without logging passwords or sensitive authentication tokens."
+      ],
+      [
+        "Least Privilege and Zero Trust",
+        "Least privilege grants only the access needed for a task. Zero trust emphasizes evaluating access using identity, resource and contextual signals rather than assuming trust from network location alone. Apply explicit authorization, minimize standing permissions and review access over time. Neither approach is a single product or a guarantee that incidents cannot occur."
+      ]
+    ],
+    "Network and Application Defense": [
+      [
+        "Firewall",
+        "A firewall enforces network traffic rules using criteria such as addresses, ports, direction and connection state. It can reduce unnecessary exposure, but it does not replace application authorization or patching. For a learning platform, restrict direct access to internal API and database services and allow public traffic only through the intended frontend entry point."
+      ],
+      [
+        "Encryption and Hashing",
+        "Encryption transforms data so authorized parties with the appropriate key can recover it. Hashing maps input to a digest and is not designed as a reversible encoding. Use TLS for data in transit and suitable storage encryption where required. Store passwords using a salted password-hashing function designed to resist guessing, and manage keys separately from the protected data."
+      ],
+      [
+        "Phishing and Social Engineering",
+        "Phishing uses deceptive messages or sites to persuade a person to disclose information or take an unsafe action. Social engineering exploits human behavior rather than relying only on technical vulnerabilities. Check sender and destination context, verify unusual requests through a trusted channel and report suspicious activity. Training and technical controls should reinforce each other."
+      ],
+      [
+        "SQL Injection",
+        "SQL injection occurs when untrusted input changes the meaning of a database command. Parameterized queries separate user-supplied values from SQL structure and are a primary defense for value inputs. Also apply least-privilege database permissions and validate permitted operations. Escaping or input filtering alone is more error-prone than using the database driver's parameter mechanisms."
+      ],
+      [
+        "Cross-Site Scripting",
+        "Cross-site scripting (XSS) occurs when attacker-controlled content executes as script in another user's browser context. Render ordinary user content as text, apply context-appropriate output encoding and sanitize deliberately allowed rich HTML. A Content Security Policy can provide additional protection. Do not insert model responses or uploaded course excerpts into raw HTML without appropriate controls."
+      ],
+      [
+        "Multifactor Authentication",
+        "Multifactor authentication requires evidence from more than one factor category, such as a password plus a possession-based authenticator. It can reduce the effect of a stolen password. Select methods appropriate to the risk, prefer phishing-resistant options where supported and secure recovery processes. Two passwords alone do not represent two different factor categories."
+      ]
+    ],
+    "Security Operations": [
+      [
+        "Incident Response",
+        "Incident response coordinates preparation, investigation, containment, recovery and lessons learned after a suspected security incident. Verify scope, preserve useful evidence and choose actions that limit harm while respecting business needs. Keep roles and communication paths clear. Practice the plan so responders can make informed decisions rather than improvising during an outage."
+      ],
+      [
+        "Vulnerability Management",
+        "Vulnerability management identifies, assesses, prioritizes and tracks security weaknesses through remediation or another approved treatment. Use asset inventory, exposure and business impact to prioritize work. Test changes, verify fixes and document exceptions. A scan report alone does not reduce risk, and every scanner finding needs context before it is treated as a confirmed exploitable problem."
+      ],
+      [
+        "SIEM and Alert Triage",
+        "A security information and event management (SIEM) system collects and correlates security-related events for analysis and alerting. Alert triage examines evidence, checks likely impact and decides what should be investigated next. Tune noisy rules and record the reasoning behind decisions. An alert is an indication for review, not automatic proof that an attack succeeded."
+      ],
+      [
+        "Backups and Ransomware Recovery",
+        "Backups support recovery from deletion, corruption or ransomware when protected from the same failure or compromise as the primary data. Restrict backup administration, retain suitable recovery points and test restores. Define recovery time and data-loss objectives. A backup that exists but cannot be restored with available credentials and procedures is insufficient for a reliable recovery plan."
+      ],
+      [
+        "Security Risk Lifecycle",
+        "A risk-oriented security program governs priorities, identifies assets and risks, protects systems, detects concerning events, responds to incidents and recovers operations. These activities overlap and continue over time. Use the framework to organize work and communicate responsibilities, then select concrete controls and evidence appropriate to the organization and its systems."
+      ],
+      [
+        "Authorized Security Testing",
+        "Security testing checks agreed controls and behaviors within explicit authorization and scope. Define target systems, allowed activities, timing, evidence handling and reporting before testing. Start with safe validation and document findings with reproducible observations. Testing must avoid unnecessary disruption and protect any sensitive data encountered during the assessment."
+      ]
+    ],
+    "Protective Technologies": [
+      [
+        "Malware and Ransomware",
+        "Malware is software used for harmful or unauthorized purposes. Ransomware commonly disrupts access to systems or data and may be accompanied by data theft or extortion. Defense combines patching, access control, detection, user awareness and tested recovery. An incident response plan should address both restoration and possible exposure of sensitive information."
+      ],
+      [
+        "TLS",
+        "Transport Layer Security (TLS) protects communication by supporting encryption, integrity and peer authentication according to its configuration. HTTPS uses TLS for web traffic. Validate certificates and use supported protocol configurations. TLS protects the connection, but an application still needs authorization checks, secure endpoints and careful handling of the data before and after transmission."
+      ],
+      [
+        "VPN",
+        "A virtual private network (VPN) creates a protected connection between endpoints or networks using supported tunneling and security mechanisms. Organizations use VPNs for remote or site-to-site connectivity. Access control, endpoint security and routing still matter. A VPN connection does not automatically authorize a user to read every resource on the connected network."
+      ],
+      [
+        "IDS and IPS",
+        "An intrusion detection system (IDS) identifies activity that may indicate a security problem, while an intrusion prevention system (IPS) can also take configured blocking actions. Detection rules and context influence false positives and missed events. Review alerts, tune controls and consider operational impact before allowing automated blocking to affect important services."
+      ],
+      [
+        "Security Hardening",
+        "Security hardening reduces unnecessary exposure by applying appropriate configurations, removing unused services, restricting access and maintaining software. Start with a supported baseline, document exceptions and test that required functionality still works. Hardening is an ongoing process, because software, threats and business needs change. Verify controls using observable evidence rather than assuming a configuration file guarantees protection."
+      ]
+    ]
+  }
+}

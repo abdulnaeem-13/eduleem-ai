@@ -1,0 +1,4 @@
+google-genai==2.34.0
+google-cloud-storage==3.17.1
+google-cloud-secret-manager==2.32.0
+psycopg[binary]==3.3.9

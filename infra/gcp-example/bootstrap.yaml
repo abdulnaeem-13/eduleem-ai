@@ -1,0 +1,139 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "eduleem-bootstrap-gcp-v1",
+    "namespace": "eduleem"
+  },
+  "spec": {
+    "backoffLimit": 2,
+    "activeDeadlineSeconds": 1800,
+    "ttlSecondsAfterFinished": 86400,
+    "template": {
+      "spec": {
+        "containers": [
+          {
+            "name": "ai",
+            "image": "us-central1-docker.pkg.dev/eduleem-example/eduleem/eduleem-ai:gcp-v1",
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 8001
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "cpu": "1",
+                "memory": "768Mi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "env": [
+              {
+                "name": "GOOGLE_CLOUD_PROJECT",
+                "value": "eduleem-example"
+              },
+              {
+                "name": "GOOGLE_CLOUD_LOCATION",
+                "value": "us-central1"
+              },
+              {
+                "name": "DATABASE_URL_SECRET",
+                "value": "projects/eduleem-example/secrets/eduleem-database-url/versions/latest"
+              },
+              {
+                "name": "AI_INTERNAL_TOKEN_SECRET",
+                "value": "projects/eduleem-example/secrets/eduleem-internal-token/versions/latest"
+              },
+              {
+                "name": "AI_PROVIDER",
+                "value": "gcp"
+              },
+              {
+                "name": "SEARCH_PROVIDER",
+                "value": "gcp"
+              },
+              {
+                "name": "GCS_BUCKET",
+                "value": "eduleem-example-materials"
+              },
+              {
+                "name": "GCP_CHAT_MODEL",
+                "value": "REPLACE_WITH_AVAILABLE_MODEL"
+              },
+              {
+                "name": "GCP_EMBEDDING_MODEL",
+                "value": "gemini-embedding-001"
+              }
+            ],
+            "command": [
+              "python",
+              "-c",
+              "from cloud_secrets import load_secrets; load_secrets(); from storage import init; init(); from learning import CURRICULUM, seed_for; from gcp import write_chunks; [write_chunks(seed_for(course)) for course in CURRICULUM]; print('Course vectors indexed')"
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "serviceAccountName": "ai",
+        "initContainers": [
+          {
+            "name": "cloud-sql-proxy",
+            "image": "gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.20.0",
+            "restartPolicy": "Always",
+            "args": [
+              "--structured-logs",
+              "--address=127.0.0.1",
+              "--port=5432",
+              "eduleem-example:us-central1:eduleem-db"
+            ],
+            "securityContext": {
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            },
+            "startupProbe": {
+              "tcpSocket": {
+                "port": 5432
+              },
+              "periodSeconds": 2,
+              "failureThreshold": 60
+            }
+          }
+        ],
+        "restartPolicy": "Never"
+      }
+    }
+  }
+}

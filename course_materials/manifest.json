@@ -1,0 +1,51 @@
+[
+  {
+    "course": "Google Cloud Administrator",
+    "file": "Google-Cloud-Administrator.pdf",
+    "pages": 9,
+    "bytes": 56347,
+    "concepts": 41
+  },
+  {
+    "course": "AWS Solutions Architect",
+    "file": "AWS-Solutions-Architect.pdf",
+    "pages": 8,
+    "bytes": 54551,
+    "concepts": 32
+  },
+  {
+    "course": "DevOps",
+    "file": "DevOps.pdf",
+    "pages": 8,
+    "bytes": 55001,
+    "concepts": 38
+  },
+  {
+    "course": "Google Cloud",
+    "file": "Google-Cloud.pdf",
+    "pages": 8,
+    "bytes": 54159,
+    "concepts": 31
+  },
+  {
+    "course": "Artificial Intelligence",
+    "file": "Artificial-Intelligence.pdf",
+    "pages": 7,
+    "bytes": 54426,
+    "concepts": 26
+  },
+  {
+    "course": "Data Science",
+    "file": "Data-Science.pdf",
+    "pages": 8,
+    "bytes": 55033,
+    "concepts": 34
+  },
+  {
+    "course": "Cybersecurity",
+    "file": "Cybersecurity.pdf",
+    "pages": 8,
+    "bytes": 54814,
+    "concepts": 32
+  }
+]

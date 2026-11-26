@@ -1,0 +1,562 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "eduleem"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "api",
+        "namespace": "eduleem",
+        "annotations": {
+          "iam.gke.io/gcp-service-account": "eduleem-api@eduleem-example.iam.gserviceaccount.com"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "ai",
+        "namespace": "eduleem",
+        "annotations": {
+          "iam.gke.io/gcp-service-account": "eduleem-ai@eduleem-example.iam.gserviceaccount.com"
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "frontend",
+        "namespace": "eduleem"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "frontend"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "frontend"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "frontend",
+                "image": "us-central1-docker.pkg.dev/eduleem-example/eduleem/eduleem-frontend:gcp-v1",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "768Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 36
+                }
+              }
+            ],
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 101,
+              "runAsGroup": 101,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "frontend",
+        "namespace": "eduleem"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "frontend"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 8080,
+            "targetPort": "http"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "api",
+        "namespace": "eduleem"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "api"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "api"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "api",
+                "image": "us-central1-docker.pkg.dev/eduleem-example/eduleem/eduleem-api:gcp-v1",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8000
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "768Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "env": [
+                  {
+                    "name": "GOOGLE_CLOUD_PROJECT",
+                    "value": "eduleem-example"
+                  },
+                  {
+                    "name": "GOOGLE_CLOUD_LOCATION",
+                    "value": "us-central1"
+                  },
+                  {
+                    "name": "DATABASE_URL_SECRET",
+                    "value": "projects/eduleem-example/secrets/eduleem-database-url/versions/latest"
+                  },
+                  {
+                    "name": "AI_INTERNAL_TOKEN_SECRET",
+                    "value": "projects/eduleem-example/secrets/eduleem-internal-token/versions/latest"
+                  },
+                  {
+                    "name": "AI_SERVICE_URL",
+                    "value": "http://ai:8001"
+                  },
+                  {
+                    "name": "DEMO_MODE",
+                    "value": "0"
+                  },
+                  {
+                    "name": "COOKIE_SECURE",
+                    "value": "1"
+                  },
+                  {
+                    "name": "TRAINER_EMAIL_SECRET",
+                    "value": "projects/eduleem-example/secrets/eduleem-trainer-email/versions/latest"
+                  },
+                  {
+                    "name": "TRAINER_PASSWORD_SECRET",
+                    "value": "projects/eduleem-example/secrets/eduleem-trainer-password/versions/latest"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 36
+                }
+              }
+            ],
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccountName": "api",
+            "initContainers": [
+              {
+                "name": "cloud-sql-proxy",
+                "image": "gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.20.0",
+                "restartPolicy": "Always",
+                "args": [
+                  "--structured-logs",
+                  "--address=127.0.0.1",
+                  "--port=5432",
+                  "eduleem-example:us-central1:eduleem-db"
+                ],
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "memory": "256Mi"
+                  }
+                },
+                "startupProbe": {
+                  "tcpSocket": {
+                    "port": 5432
+                  },
+                  "periodSeconds": 2,
+                  "failureThreshold": 60
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "api",
+        "namespace": "eduleem"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "api"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 8000,
+            "targetPort": "http"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "ai",
+        "namespace": "eduleem"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "ai"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "ai"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "ai",
+                "image": "us-central1-docker.pkg.dev/eduleem-example/eduleem/eduleem-ai:gcp-v1",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8001
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "768Mi"
+                  }
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "env": [
+                  {
+                    "name": "GOOGLE_CLOUD_PROJECT",
+                    "value": "eduleem-example"
+                  },
+                  {
+                    "name": "GOOGLE_CLOUD_LOCATION",
+                    "value": "us-central1"
+                  },
+                  {
+                    "name": "DATABASE_URL_SECRET",
+                    "value": "projects/eduleem-example/secrets/eduleem-database-url/versions/latest"
+                  },
+                  {
+                    "name": "AI_INTERNAL_TOKEN_SECRET",
+                    "value": "projects/eduleem-example/secrets/eduleem-internal-token/versions/latest"
+                  },
+                  {
+                    "name": "AI_PROVIDER",
+                    "value": "gcp"
+                  },
+                  {
+                    "name": "SEARCH_PROVIDER",
+                    "value": "gcp"
+                  },
+                  {
+                    "name": "GCS_BUCKET",
+                    "value": "eduleem-example-materials"
+                  },
+                  {
+                    "name": "GCP_CHAT_MODEL",
+                    "value": "REPLACE_WITH_AVAILABLE_MODEL"
+                  },
+                  {
+                    "name": "GCP_EMBEDDING_MODEL",
+                    "value": "gemini-embedding-001"
+                  }
+                ],
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 3
+                },
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "timeoutSeconds": 3,
+                  "failureThreshold": 36
+                }
+              }
+            ],
+            "automountServiceAccountToken": false,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "serviceAccountName": "ai",
+            "initContainers": [
+              {
+                "name": "cloud-sql-proxy",
+                "image": "gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.20.0",
+                "restartPolicy": "Always",
+                "args": [
+                  "--structured-logs",
+                  "--address=127.0.0.1",
+                  "--port=5432",
+                  "eduleem-example:us-central1:eduleem-db"
+                ],
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "64Mi"
+                  },
+                  "limits": {
+                    "memory": "256Mi"
+                  }
+                },
+                "startupProbe": {
+                  "tcpSocket": {
+                    "port": 5432
+                  },
+                  "periodSeconds": 2,
+                  "failureThreshold": 60
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "ai",
+        "namespace": "eduleem"
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {
+          "app": "ai"
+        },
+        "ports": [
+          {
+            "name": "http",
+            "port": 8001,
+            "targetPort": "http"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "internal-ai",
+        "namespace": "eduleem"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "app": "ai"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "app": "api"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8001
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

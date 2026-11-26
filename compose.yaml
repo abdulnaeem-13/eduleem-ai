@@ -1,0 +1,35 @@
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: eduleem-frontend:local
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [api]
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.api
+    image: eduleem-api:local
+    environment:
+      AI_SERVICE_URL: http://ai:8001
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:-compose-local-only}
+      DEMO_MODE: "1"
+    volumes: [api-data:/data]
+    depends_on: [ai]
+  ai:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.ai
+    image: eduleem-ai:local
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-offline}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      AI_INTERNAL_TOKEN: ${AI_INTERNAL_TOKEN:-compose-local-only}
+    volumes: [ai-data:/data]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+volumes:
+  api-data:
+  ai-data:
+

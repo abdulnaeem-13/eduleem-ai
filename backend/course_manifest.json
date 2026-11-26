@@ -1,0 +1,360 @@
+{
+  "Google Cloud Administrator": {
+    "file": "Google-Cloud-Administrator.pdf",
+    "sha256": "323391480ca2811fe08fe7490273843f35ba4323b5fbb105c8ceec15a1f0784a",
+    "pages": {
+      "GCP Networking": {
+        "VPC Network": 2,
+        "Subnet": 2,
+        "VPC Firewall Rule": 2,
+        "VPC Network Peering": 2,
+        "Private Service Connect": 2,
+        "Cloud DNS": 2,
+        "Cloud Router": 2,
+        "Cloud VPN": 2,
+        "Cloud Interconnect": 2,
+        "Cloud Load Balancing": 2
+      },
+      "Identity and Governance": {
+        "IAM Role": 3,
+        "Service Account": 3,
+        "Organization Policy": 3,
+        "Project": 3,
+        "Folder": 3
+      },
+      "Storage and Recovery": {
+        "Cloud Storage": 4,
+        "Soft Delete": 4,
+        "Object Lifecycle Management": 4,
+        "Regional Bucket": 4,
+        "Signed URL": 4
+      },
+      "Cloud Fundamentals": {
+        "Google Cloud Platform": 5,
+        "Cloud Computing": 5,
+        "IaaS, PaaS and SaaS": 5,
+        "Public, Private and Hybrid Cloud": 5,
+        "Scalability and Elasticity": 5,
+        "Shared Responsibility": 5
+      },
+      "Compute and Operations": {
+        "Compute Engine": 6,
+        "Managed Instance Group": 6,
+        "Google Kubernetes Engine": 6,
+        "Cloud Run": 6,
+        "Cloud Logging and Monitoring": 6
+      },
+      "Administration Practice": {
+        "Resource Hierarchy": 7,
+        "Workload Identity": 7,
+        "Secret Manager": 7,
+        "Troubleshooting Connectivity": 7,
+        "Cost and Quota Management": 7
+      },
+      "Cloud Native Operations": {
+        "Kubernetes Pod": 8,
+        "Cloud SQL Auth Proxy": 8,
+        "Artifact Registry": 8,
+        "Deployment Health Checks": 8,
+        "Cloud Storage Access": 8
+      }
+    }
+  },
+  "AWS Solutions Architect": {
+    "file": "AWS-Solutions-Architect.pdf",
+    "sha256": "581363683e664f55206694452fe197980d356bb2cd4611b123db48892be6be1a",
+    "pages": {
+      "AWS Architecture": {
+        "VPC": 2,
+        "Availability Zone": 2,
+        "S3": 2,
+        "Auto Scaling Group": 2,
+        "IAM Role": 2,
+        "CloudFront": 2
+      },
+      "Resilience and Recovery": {
+        "Recovery Point Objective": 3,
+        "Recovery Time Objective": 3,
+        "Multi-AZ Database": 3,
+        "Restore Test": 3,
+        "Pilot Light": 3
+      },
+      "Cloud Fundamentals": {
+        "Amazon Web Services": 4,
+        "Cloud Computing": 4,
+        "IaaS, PaaS and SaaS": 4,
+        "Public, Private and Hybrid Cloud": 4,
+        "Scalability and Elasticity": 4,
+        "Shared Responsibility": 4
+      },
+      "AWS Compute and Data": {
+        "Amazon EC2": 5,
+        "AWS Lambda": 5,
+        "Amazon RDS": 5,
+        "Amazon DynamoDB": 5,
+        "Amazon EBS and S3": 5
+      },
+      "AWS Security and Delivery": {
+        "Security Groups and Network ACLs": 6,
+        "Application Load Balancer": 6,
+        "Amazon Route 53": 6,
+        "Amazon CloudWatch": 6,
+        "AWS Shared Responsibility": 6
+      },
+      "AWS Architecture Patterns": {
+        "High Availability": 7,
+        "Elasticity and Auto Scaling": 7,
+        "Amazon SQS": 7,
+        "Amazon S3 Storage Classes": 7,
+        "AWS IAM Policy": 7
+      }
+    }
+  },
+  "DevOps": {
+    "file": "DevOps.pdf",
+    "sha256": "d3708ebd945ef9c70b88bd37b7744c3b04367b98e888074fd8af15778312f5d8",
+    "pages": {
+      "Kubernetes and Containers": {
+        "Docker": 2,
+        "Kubernetes": 2,
+        "Pod": 2,
+        "Deployment": 2,
+        "Service": 2,
+        "Readiness Probe": 2,
+        "Liveness Probe": 2,
+        "Control Plane": 2,
+        "Worker Node": 2,
+        "Horizontal Pod Autoscaler": 2,
+        "Kubernetes Architecture": 2
+      },
+      "Delivery Pipelines": {
+        "Continuous Integration": 3,
+        "Release Gate": 3,
+        "Rollback": 3,
+        "Artifact Registry": 3,
+        "Canary Release": 3
+      },
+      "DevOps Foundations": {
+        "DevOps": 4,
+        "CI/CD": 4,
+        "Git and Version Control": 4,
+        "Linux and Shell": 4,
+        "Infrastructure as Code": 4
+      },
+      "Containers and Delivery Practice": {
+        "Container Image and Container": 5,
+        "Dockerfile": 5,
+        "Docker versus Kubernetes": 5,
+        "Kubernetes Architecture": 5,
+        "Readiness versus Liveness": 5,
+        "Deployment Strategies": 5,
+        "Observability and SRE": 5
+      },
+      "Kubernetes Operations": {
+        "ConfigMaps and Secrets": 6,
+        "Persistent Volumes": 6,
+        "Horizontal Pod Autoscaler": 6,
+        "CrashLoopBackOff Troubleshooting": 6,
+        "Service and Ingress": 6
+      },
+      "Delivery Tooling": {
+        "Terraform": 7,
+        "Jenkins": 7,
+        "Ansible": 7,
+        "Helm": 7,
+        "Prometheus and Grafana": 7
+      }
+    }
+  },
+  "Google Cloud": {
+    "file": "Google-Cloud.pdf",
+    "sha256": "25a8159e58e901e9a1e31829d50e54265dcd643093068f63bb50e895a4344e63",
+    "pages": {
+      "Google Cloud Fundamentals": {
+        "Projects": 2,
+        "VPC Network": 2,
+        "Cloud Storage": 2,
+        "GKE": 2,
+        "Cloud Run": 2
+      },
+      "Identity and Operations": {
+        "Service Account": 3,
+        "Cloud Logging": 3,
+        "Cloud Monitoring": 3,
+        "Organization Policy": 3,
+        "Least Privilege": 3
+      },
+      "Cloud Fundamentals": {
+        "Google Cloud Platform": 4,
+        "Cloud Computing": 4,
+        "IaaS, PaaS and SaaS": 4,
+        "Public, Private and Hybrid Cloud": 4,
+        "Scalability and Elasticity": 4,
+        "Shared Responsibility": 4
+      },
+      "Google Cloud Services": {
+        "Cloud Storage": 5,
+        "Cloud SQL": 5,
+        "BigQuery": 5,
+        "Pub/Sub": 5,
+        "Vertex AI": 5
+      },
+      "Cloud Architecture Practice": {
+        "Regions and Zones": 6,
+        "VPC and Subnets": 6,
+        "IAM and Service Accounts": 6,
+        "Choosing Compute Services": 6,
+        "Reliable Application Design": 6
+      },
+      "Development and Governance": {
+        "gcloud CLI": 7,
+        "Cloud Build": 7,
+        "Artifact Registry": 7,
+        "Secret Manager": 7,
+        "Billing Budgets and Quotas": 7
+      }
+    }
+  },
+  "Artificial Intelligence": {
+    "file": "Artificial-Intelligence.pdf",
+    "sha256": "06fcf53e7e83854cdb53ee8fda7edecb93fa42a164842eb1578f74e5991abfe6",
+    "pages": {
+      "Generative AI": {
+        "Generative AI": 2,
+        "Large Language Model": 2,
+        "Tokens and Context Window": 2,
+        "Prompt Engineering": 2,
+        "Retrieval-Augmented Generation": 2,
+        "Embeddings and Vector Search": 3,
+        "Fine-Tuning versus RAG": 3,
+        "Hallucinations and Grounding": 3,
+        "Temperature": 3
+      },
+      "Evaluation and Safety": {
+        "Evaluation and Safety": 4,
+        "Evaluation Dataset": 4,
+        "Prompt Injection": 4,
+        "AI Privacy": 4,
+        "Bias and Fairness": 4,
+        "Human Review and Monitoring": 4
+      },
+      "AI Foundations": {
+        "Artificial Intelligence": 5,
+        "Machine Learning": 5,
+        "Supervised Learning": 5,
+        "Unsupervised Learning": 5,
+        "Reinforcement Learning": 5,
+        "Deep Learning and Neural Networks": 5
+      },
+      "AI Model Families": {
+        "Natural Language Processing": 6,
+        "Computer Vision": 6,
+        "Transformer": 6,
+        "Training and Inference": 6,
+        "AI Agents and Tools": 6
+      }
+    }
+  },
+  "Data Science": {
+    "file": "Data-Science.pdf",
+    "sha256": "497b09cd6223ac69c46bf7186e6196f80bb1ce95e717589d32952568215d176a",
+    "pages": {
+      "Model Evaluation": {
+        "Train-Test Split": 2,
+        "Precision": 2,
+        "Recall": 2,
+        "Data Leakage": 2,
+        "Cross Validation": 2
+      },
+      "Data Preparation": {
+        "Missing Values": 3,
+        "Feature Scaling": 3,
+        "One-Hot Encoding": 3,
+        "Data Split": 3,
+        "Outlier Review": 3
+      },
+      "Data Science Foundations": {
+        "Data Science": 4,
+        "Data Analysis Workflow": 4,
+        "Python, NumPy and pandas": 4,
+        "SQL for Data Analysis": 4,
+        "Exploratory Data Analysis": 4
+      },
+      "Statistics and Visualization": {
+        "Mean, Median and Mode": 5,
+        "Variance and Standard Deviation": 5,
+        "Probability and Sampling": 5,
+        "Correlation versus Causation": 5,
+        "Hypothesis Testing": 5,
+        "Data Visualization": 5
+      },
+      "Machine Learning Practice": {
+        "Regression and Classification": 6,
+        "Training, Validation and Test Sets": 6,
+        "Overfitting and Underfitting": 6,
+        "Confusion Matrix": 6,
+        "Precision, Recall and F1 Score": 6,
+        "Cross-Validation": 6,
+        "Clustering": 6,
+        "Data Leakage": 6
+      },
+      "Machine Learning Algorithms": {
+        "Linear Regression": 7,
+        "Logistic Regression": 7,
+        "Decision Tree": 7,
+        "Random Forest": 7,
+        "Gradient Descent": 7
+      }
+    }
+  },
+  "Cybersecurity": {
+    "file": "Cybersecurity.pdf",
+    "sha256": "fa2a2c87c15a036dd07c658931af21829ccdf21179da921a2d76da658b2cb7c8",
+    "pages": {
+      "Defensive Security": {
+        "Least Privilege": 2,
+        "Defense in Depth": 2,
+        "Multifactor Authentication": 2,
+        "Incident Response": 2,
+        "Audit Logging": 2
+      },
+      "Identity and Monitoring": {
+        "Access Review": 3,
+        "Audit Trail": 3,
+        "Alert Triage": 3,
+        "Credential Rotation": 3,
+        "Log Retention": 3
+      },
+      "Security Foundations": {
+        "Cybersecurity": 4,
+        "CIA Triad": 4,
+        "Threat, Vulnerability and Risk": 4,
+        "Authentication and Authorization": 4,
+        "Least Privilege and Zero Trust": 4
+      },
+      "Network and Application Defense": {
+        "Firewall": 5,
+        "Encryption and Hashing": 5,
+        "Phishing and Social Engineering": 5,
+        "SQL Injection": 5,
+        "Cross-Site Scripting": 5,
+        "Multifactor Authentication": 5
+      },
+      "Security Operations": {
+        "Incident Response": 6,
+        "Vulnerability Management": 6,
+        "SIEM and Alert Triage": 6,
+        "Backups and Ransomware Recovery": 6,
+        "Security Risk Lifecycle": 6,
+        "Authorized Security Testing": 6
+      },
+      "Protective Technologies": {
+        "Malware and Ransomware": 7,
+        "TLS": 7,
+        "VPN": 7,
+        "IDS and IPS": 7,
+        "Security Hardening": 7
+      }
+    }
+  }
+}

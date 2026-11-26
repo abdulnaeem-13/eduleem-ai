@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/__pycache__
+.venv
+.git
+data
+*.local.json
+.env
+docs
+.deployment-state
+infra/.generated
+
